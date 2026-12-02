@@ -1,0 +1,71 @@
+HOST 1: Welcome to the TinkerNews podcast, the audio edition of TinkerNews, a free weekly newsletter curating the best DIY electronics builds on the web, over at tinkernews.com!
+
+HOST 2: That's right! We're diving into issue number sixty-four today, and wow, we have twenty-one incredible projects to unpack. Everything from bare-metal timer registers to solar-powered soil telemetry.
+
+HOST 1: Let's kick things off with a deep dive into pulse-width modulation on Arduino and ESP32. Most folks just call `analogWrite()` and call it a day, but this reference guide digs way deeper.
+
+HOST 2: Yeah, it starts with single-pin dimming on pin 9, scales up to an L298N dual H-bridge motor driver with potentiometer control, and even includes gamma correction so LED fading actually matches human optical perception. 
+
+HOST 1: But the real gold is in the timer tuning. To kill that awful motor coil whine, they configure registers directly for a custom 40 kHz PWM frequency, and then show the migration path to the ESP32’s hardware LEDC peripheral.
+
+HOST 2: Next up, we’ve got long-range wireless: bridging 5-volt and 3.3-volt development boards using Ebyte E32-TTL-100 LoRa modules over UART.
+
+HOST 1: A massive gotcha there is logic levels—an Arduino Uno will toast that E32 without level shifting. The build uses a passive resistor voltage divider on the TX line, manipulates the M0 and M1 pins to switch modes on the fly, and uses structured C++ library calls for framing and antenna matching.
+
+HOST 2: From long-range radio to computer vision—check out this local AI watchdog for 3D printer failures. It runs on the Arduino UNO Q paired with an IMX219 camera sensor in a custom printed mount.
+
+HOST 1: What's brilliant here is it avoids the cloud entirely. No subscriptions, no latency. Instead of matching against massive cloud datasets of spaghetti prints, it builds an image baseline of what a "normal" print looks like right on your specific bed and flags anomalies in real time.
+
+HOST 2: Speaking of the classroom, our fourth build features three physics lab setups using a standard Arduino Uno. It measures heated liquids to calculate specific heat capacity and dynamic rigs to quantify mechanical momentum, outputting timestamped data arrays ready for theoretical modeling. 
+
+HOST 1: Bye-bye, thousand-dollar proprietary lab rigs! Now, moving to biomechanics: Neurband is an open-source, eight-channel EMG wristband. 
+
+HOST 2: Eight bipolar channels through a 24-bit analog front-end, mounted in a 3D-printed enclosure with a flexible electrode array. It blends onboard IMU sensing with wireless telemetry streamed over BLE to Python, which trains local gesture-classification machine learning models.
+
+HOST 1: That level of open biometric capture is usually locked behind massive paywalls. Build number six is also all about training: DEADBOARD, an in-browser board repair simulator.
+
+HOST 2: I love this. It simulates board-level faults, like a dead short on a 3.3-volt power rail. You get virtual multimeters, oscilloscopes, continuity testing, and desoldering tools. You can practice hunting down short circuits without smoking real components.
+
+HOST 1: Next, we have an ESP32-S3 driving a 64 by 32 RGB LED matrix over parallel HUB75. It’s a severe weather alert wall clock.
+
+HOST 2: It pulls time from NTP, forecasts from Open-Meteo, and emergency warnings directly from `api.weather.gov`. It features animated warning banners, buzzer cues, onboard environmental sensors, and a local web server for OTA updates. Pushing HUB75 while handling multiple async REST endpoints on the S3 is super slick.
+
+HOST 1: And if you prefer addressable LEDs, there’s PIXELIX. It’s an ESP32 framework driving WS2812B matrices from a 5-volt external supply, integrating via REST, MQTT, and Home Assistant. It even has an offline simulator so you can build animations on your PC before flashing.
+
+HOST 2: Build nine is a lifesaver for tool hoarders: PocketOBI, an ESP32-C3 diagnostic tool for Makita 18-volt LXT battery packs. 
+
+HOST 1: If an LXT pack encounters a thermal or balance fault, its internal chip bricks it permanently. PocketOBI talks to that proprietary connector, reads cell voltages, error logs, and lock states, and can clear error registers on supported packs. Plus, it enforces a read-only mode on unknown variants so you don't fry them.
+
+HOST 2: That brings us to project ten, which put a huge grin on my face—an oversized Tamagotchi shell transformed into a manga reader!
+
+HOST 1: And it’s powered by the new ESP32-P4! It takes advantage of the P4’s on-die hardware JPEG decoder and massive PSRAM bandwidth. FreeRTOS tasks split SD reads, touch inputs, and rendering, complete with a hatching egg boot sequence and chiptune audio.
+
+HOST 2: Keeping on the handheld track, build eleven is Gume, also known as Braino. It’s an ESP32 gaming and educational platform for cheap touchscreen dev boards, featuring local peer-to-peer multiplayer via Bluetooth Low Energy.
+
+HOST 1: And project twelve is absolute black magic: C5VRX. It’s an analog 5.8 GHz FPV video receiver made with just a Seeed Studio XIAO ESP32-C5 and exactly seven passive resistors.
+
+HOST 2: Seven resistors! It uses the dual-band Wi-Fi radio on that RISC-V chip to directly digitize and demodulate 5.8 GHz analog video, spitting out PAL or NTSC composite video for FPV goggles. No discrete RX5808 video module needed. 
+
+HOST 1: Incredible. Next is IRis, a handheld, 3D-printed universal infrared remote built on an ESP32. It captures and categorizes raw IR waveforms from legacy or unknown remotes onto an SD card, with built-in loopback diagnostics for repairability.
+
+HOST 2: Build fourteen keeps you healthy at your desk: an ESP32 chair break alert. It puts a force-sensitive resistor under your seat cushion, measures your sit time via the ADC, and triggers an LED and automated SMS alerts over Wi-Fi when you've been sitting too long, backed by an onboard stats web server.
+
+HOST 1: For HVAC hackers, build fifteen is a local ESP32 MQTT controller for Mitsubishi AC units. It taps straight into the internal CN105 serial port, replacing the laggy MELCloud service completely with local JSON payloads. Just watch out for that raw 12-volt pin on the connector!
+
+HOST 2: Moving outdoors, PolamSense is an off-grid agricultural monitor on a tiny 60 by 40 millimeter board. It combines an ESP32-S3, solar charging, an SHT31 sensor, capacitive moisture, LoRa, and an RS-485 transceiver to query industrial N-P-K soil probes.
+
+HOST 1: Project seventeen is Cornelius, a two-way smart mirror. It handles local face recognition and wake-word detection right on the edge, routing smart home events through Home Assistant, and only reaches out to OpenAI APIs when you ask complex conversational questions.
+
+HOST 2: Privacy done right. Then we have the Raspberry Pi 5 Offline Library, or HAS_Disk. It connects an NVMe drive to a Pi 5, creates a local Wi-Fi hotspot, and serves offline mirrors of Wikipedia, maps, and medical manuals during emergencies, complete with drive health checks and download scripts.
+
+HOST 1: Speaking of Pi 5s, build nineteen is HouseMaxer: an entire apartment automated locally via Home Assistant, using Zigbee and ESP32 BLE proxies. It handles room-level tracking, proximity door unlocking, and even triggers night modes when you pick up your smart toothbrush!
+
+HOST 2: In the robotics corner, project twenty is `uni-robot-agent`. It’s a Python CLI and library providing a standardized runtime bridge between physics simulation sandboxes and actual physical motors, supporting direct control and hybrid policy state machines.
+
+HOST 1: And finally, build twenty-one is pure classic fun: an ESP32 Snake game rendered on an OLED, controlled entirely by tilting an MPU6050 six-axis IMU. All packed inside a clean, single Arduino sketch.
+
+HOST 2: Twenty-one projects, pure hardware brilliance. 
+
+HOST 1: If you loved hearing about these builds, make sure to subscribe to the free weekly TinkerNews newsletter at tinkernews.com—that's t-i-n-k-e-r-n-e-w-s dot com—so every Sunday's issue lands right in your inbox. 
+
+HOST 2: See you next week, and happy tinkering!
