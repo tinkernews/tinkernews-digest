@@ -2,7 +2,7 @@
 
 Curated DIY electronics builds: open source digest of the TinkerNews newsletter
 
-**Stats:** 18 issues · 295 builds
+**Stats:** 19 issues · 320 builds
 
 ## Issues
 
@@ -26,5 +26,6 @@ Curated DIY electronics builds: open source digest of the TinkerNews newsletter
 | 62 | 2026-11-16 | Tiny BASIC, an ESP32 PC XT, and a Trash Collecting Robot | 27 | [62-tiny-basic-an-esp32-pc-xt-and-a-trash-collecting-robot.md](issues/62-tiny-basic-an-esp32-pc-xt-and-a-trash-collecting-robot.md) |
 | 63 | 2026-11-24 | Momo the Pi Puppy, a Pico Macintosh, and a Wi Fi Floppy Archive | 28 | [63-momo-the-pi-puppy-a-pico-macintosh-and-a-wi-fi-floppy.md](issues/63-momo-the-pi-puppy-a-pico-macintosh-and-a-wi-fi-floppy.md) |
 | 64 | 2026-11-30 | Tamagotchi Manga Reader, PocketOBI, and C5VRX | 24 | [64-tamagotchi-manga-reader-pocketobi-and-c5vrx.md](issues/64-tamagotchi-manga-reader-pocketobi-and-c5vrx.md) |
+| 65 | 2026-12-07 | ESP32 SDR, Walnut Internet Radio, and a 32 Byte Core Drive | 25 | [65-esp32-sdr-walnut-internet-radio-and-a-32-byte-core-drive.md](issues/65-esp32-sdr-walnut-internet-radio-and-a-32-byte-core-drive.md) |
 
 Newsletter: [tinkernews.com](https://www.tinkernews.com) · Free bench tools: [https://www.tinkernews.com/tools](https://www.tinkernews.com/tools)
