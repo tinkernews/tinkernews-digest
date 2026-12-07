@@ -1,0 +1,97 @@
+HOST 1: Welcome to the TinkerNews podcast, the audio edition of TinkerNews! We are a free weekly newsletter curating the absolute best DIY electronics builds across the web, which you can find over at tinkernews.com. 
+
+HOST 2: That's right. Every week we dive into the most inventive hardware, and today we're walking through the massive lineup from TinkerNews issue number 65. Twenty-two distinct projects, ranging from vintage magnetic memory to automotive-grade robotics.
+
+HOST 1: Let’s kick things off with the Raspberry Pi builds. First up is a standalone desktop internet radio built inside a custom walnut enclosure. What I love about this is that it doesn’t rely on a smartphone, companion app, or Bluetooth pairing.
+
+HOST 2: It’s a pure dedicated appliance. Under the hood, it runs a Raspberry Pi Zero 2 W pulling audio streams over Wi-Fi, paired with a custom application written in Rust. It feeds track and stream data to a Vacuum Fluorescent Display, and drives a reclaimed speaker driver using physical tactile buttons for controls. A really nice blend of modern systems programming and salvaged analog parts.
+
+HOST 1: Next, we have a tool called CircuitMuse, which tackles the fragmented toolchain problem for Pi makers. It’s an all-in-one offline desktop application for designing, simulating, and testing circuits before you even buy hardware.
+
+HOST 2: And the simulation breadth is serious. For microcontrollers, it simulates the RP2040 on the Raspberry Pi Pico and Pico W. For full Linux SBCs, it actually integrates QEMU to emulate the Raspberry Pi 3B, 4B, and Pi 5. It catches wiring errors automatically and exports directly to native KiCad files for PCB fabrication.
+
+HOST 1: Rounding out the Pi section is a mechanical lifesaver: the 100 by 50 millimeter Pico Prototyping Carrier. 
+
+HOST 2: We've all had jumper wires pull out of breadboards right when a project is almost done. This carrier gives you a female socket to drop a Pico into, duplicates and labels every single I/O pin, provides a standard 2.54 millimeter prototyping grid for permanent soldering, and adds dedicated M3 corner mounting holes so you can actually bolt it into an enclosure.
+
+HOST 1: Moving over to DIY electronics, let's talk about the Flat-Panel Exciter Speaker. Instead of using a traditional conical cone in a bulky cabinet, this project bonds an 8-watt audio exciter directly to a lightweight polystyrene sheet.
+
+HOST 2: Which turns the whole panel into a distributed-mode acoustic radiator! The builder noted excellent transient response on percussion and super clean high frequencies, though because it's a flat foam sheet, there is a sharp low-end roll-off without deep sub-bass. The project document dives deep into testing panel surface area, material choice, and exact placement coordinates for the exciter.
+
+HOST 1: Then we have a neat little desktop peripheral: the Kachi Button. It's an open-hardware three-key USB clicker designed to fire preset text strings and macros over USB-C.
+
+HOST 2: It uses three mechanical keyboard switches housed in a two-piece 3D-printed enclosure with 3D-printed keycaps. A great weekend reference project if you want to understand ultra-compact USB HID design from schematic to print.
+
+HOST 1: Now, if you want to talk about ambitious, look at the 32-Byte Magnetic Core USB External Hard Drive. Yes, 32 bytes—that’s 256 bits of storage.
+
+HOST 2: Built out of a hand-strung 16 by 16 grid of magnetic ferrite rings! A Raspberry Pi Pico runs custom USB mass-storage class firmware. When your host computer writes a text file to it, the RP2040 translates those characters into bit patterns and physically magnetizes the individual ferrite cores. Plus, it has an integrated LED matrix showing the bit states in real time. 
+
+HOST 1: Incredible mid-century computing history brought directly to a modern USB bus. Heading into our ESP32 section, there's a practical audio recipe: ESP32-S3 Voice Synthesis using the MAX98357A.
+
+HOST 2: Right, getting clean audio out of an ESP32 often gets messy with noisy internal DACs or PWM. This setup streams digital audio straight over I2S to a Maxim MAX98357A Class-D amplifier breakout driving a 4 to 8-ohm speaker. The firmware leverages the ESP32-audioI2S library to pull down text-to-speech streams over Wi-Fi, and the guide even includes a 500 Hz synthetic test tone routine to verify your bus timing before you debug network streaming.
+
+HOST 1: From single speakers to whole rooms—how about the ESP32 AirPlay 2 Multi-Node Surround System?
+
+HOST 2: This is a technical tour de force. A single central ESP32 acts as a "Streamer" node receiving Apple AirPlay 2 network audio, and then multicasts synchronized, time-aligned streams to multiple satellite ESP32 receiver boards powering individual surround channels. 
+
+HOST 1: And it’s not just streaming data; it handles multi-channel DSP, bass management, acoustic room impulse response measurements, and individual speaker delay compensation, all managed through a local browser dashboard with over-the-air update support.
+
+HOST 2: Up next is ParolOra, an Italian word clock. It uses a classic 30-pin ESP32 syncing time via Wi-Fi NTP, evaluating Italian grammar and linguistic rules every five minutes—like lighting up "È L'UNA MENO DIECI" at 12:50. 
+
+HOST 1: To display the words, it controls 110 SK6812 addressable RGBW LEDs arranged in a 10 by 11 grid behind a custom letter mask inside a 3D-printed case. Using RGBW LEDs with that dedicated white phosphor channel makes typographic displays look so crisp compared to mixed RGB.
+
+HOST 2: Then we have rf-scope-p4-c5, an SDR spectrum analyzer running on Espressif’s new ESP32-P4. 
+
+HOST 1: This really shows off the P4 silicon. It connects to an external Nooelec RTL-SDR USB tuner over its high-speed peripheral bus, pulls the raw I/Q samples, and runs on-chip real-time FFT spectrum math, waterfall plots, analog demodulation, and digital packet decoding right onto an integrated touchscreen—no PC required. It even incorporates an embedded AI-agent interface inside a custom benchtop enclosure.
+
+HOST 2: For aviation fans, we saw the METAR Mini, a pocket airport weather terminal running on the popular Cheap Yellow Display, or CYD, ESP32 board.
+
+HOST 1: It connects to Wi-Fi, monitors up to 20 user-configured airport codes, decodes the raw aviation METAR weather strings, applies standard VFR and IFR flight category color codes, and even calculates favored runway headings based on current wind vectors. All inside a neat 3D-printed desktop enclosure.
+
+HOST 2: And speaking of the Cheap Yellow Display, the SquachWatch-CYD turns that exact same 15-dollar ESP32 touchscreen module into a portable wireless signature detector.
+
+HOST 1: It flips the ESP32 radio into promiscuous mode, scanning Wi-Fi packets and Bluetooth Low Energy advertisements. It matches SSIDs, MAC addresses, and service UUIDs against a local database, logging alerts to internal flash or a microSD card across three distinct interface layouts. That’s a serious RF auditing toolkit for fifteen bucks.
+
+HOST 2: Finishing the ESP32 builds, we have the ESP32-S3-BOX-3 configured as a local Home Assistant voice terminal. It runs ESPHome and renders custom animated faces and dynamic timers using LVGL. 
+
+HOST 1: The killer feature here is the full-duplex audio processing with continuous acoustic barge-in, meaning you can interrupt the assistant mid-sentence. The build notes do highlight that LVGL assets and animations eat up a massive amount of SPI flash memory, and it requires a local Home Assistant server, but it's an incredible private alternative to commercial smart speakers.
+
+HOST 2: Let’s pivot to IoT and Home Automation. First is Homescape, a browser-based live 3D dollhouse interface for Home Assistant.
+
+HOST 1: It renders an interactive 3D floor plan directly inside your browser without any cloud services. Real-time entity states update the model instantly: virtual lamps illuminate when smart bulbs turn on, doors swing open when binary contact sensors trigger, and outdoor weather telemetry updates the skybox in real time.
+
+HOST 2: Then we saw GarminHomeAssistant, which ports Home Assistant control right to your wrist on Garmin Connect IQ smartwatches. 
+
+HOST 1: It pulls a menu layout defined in a declarative JSON configuration file and fires direct REST API calls over your local network or proxy. You can trigger scenes, toggle switches, adjust thermostat setpoints, and view sensor telemetry during workouts without digging out your phone.
+
+HOST 2: For indoor tracking, there's Bermuda, an open-source BLE room-level presence integration for Home Assistant.
+
+HOST 1: Instead of buying expensive ultra-wideband anchors, Bermuda turns your existing fleet of ESP32s and Shelly smart relays running BLE proxy firmware into indoor beacons. It aggregates RSSI signals from your phones, smartwatches, and tracker tags to calculate path-loss distance and dynamically update room presence entities. Obviously, RF attenuation from furniture and walls is a factor, but doing room presence entirely in software on existing hardware is brilliant.
+
+HOST 2: To keep your central server alive, we also have the Raspberry Pi Health Dashboard Card for Home Assistant. 
+
+HOST 1: It automatically discovers and surfaces critical hardware metrics like CPU core temperature, RAM allocation, storage capacity, and crucially, power-rail undervoltage flags. That lets you catch a dying power supply or throttling SD card before your smart home crashes.
+
+HOST 2: And wrapping up home automation, there's the Fermax Video Intercom integration—`fermax-blue-hass`. Commercial video intercoms are notoriously walled off, but this bridges Fermax Blue cloud backends and Firebase Cloud Messaging directly into Home Assistant.
+
+HOST 1: You get low-latency WebRTC streams for live video feeds, two-way talk-back audio, doorbell ring events, and software controls to actuate the electric door strike release. 
+
+HOST 2: In our robotics section, things get deeply technical. First is an experimental machine learning paper on Surgical LLM Policy Repair for Robotics.
+
+HOST 1: This research investigates whether an LLM can fix a robot's instruction-following failure without a costly retraining run. When a robot fails an unfamiliar command, an LLM analyzes the transcript and selectively edits exactly 65 rows inside the robot network's token-embedding layer. In paired simulation rollouts, it successfully restored the specific instruction-following capabilities, though the authors note it didn't magically generalize to unrelated tasks.
+
+HOST 2: Next is the PincOpen Tactaxis, a force-sensitive robotic gripper. It's a 3D-printed two-finger parallel gripper that incorporates Tactaxis Hall-effect sensor arrays into the fingertips.
+
+HOST 1: By tracking magnetic field deflections, it detects both normal pressing forces and lateral shear or slip forces. An ESP32-S3 reads the multi-axis force vectors and pipes them directly into ROS 2 for closed-loop grasping control. A massive leap for accessible, desktop tactile sensing.
+
+HOST 2: Then we have a competition-grade autonomous racing car powered by the Infineon AURIX TC264D dual-core automotive microcontroller.
+
+HOST 1: Talk about deterministic real-time power. Core 0 and Core 1 split RTOS duties between low-level motor drive and ingesting frames from an MT9V03X global shutter camera and an IMU660RC motion tracking sensor. It runs edge-detection, trajectory planning, and steering loops on a custom mainboard engineered in LCEDA. 
+
+HOST 2: Finally, in our recommended reads and bench tools, we have a fun motion-controlled ESP32 Snake game. An MPU6050 six-axis IMU reads tilt angles to steer the snake across an OLED micro-display, programmed via a straightforward Arduino sketch.
+
+HOST 1: And make sure to check out the Raspberry Pi Pico Pinout Tool on the TinkerNews site. It’s one of 19 free, zero-registration bench utilities we maintain to help you look up GPIOs, ADCs, and bus assignments instantly while breadboarding.
+
+HOST 2: That wraps up all 22 builds in TinkerNews issue 65! If you want deep dives on projects like these delivered straight to your inbox, subscribe to our free weekly newsletter over at tinkernews.com—that’s t-i-n-k-e-r-n-e-w-s dot com. 
+
+HOST 1: Join the community and make sure every Sunday's issue lands right in your inbox. Thanks for tuning in, and happy making!
