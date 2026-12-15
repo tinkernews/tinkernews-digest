@@ -1,0 +1,91 @@
+HOST 1: Welcome to the TinkerNews podcast, the audio edition of TinkerNews! We are the free weekly newsletter curating the absolute best DIY electronics builds across the web, which you can find over at tinkernews.com.
+
+HOST 2: That's right! Every week we dive into incredible hardware hacks, custom PCBs, and clever firmware tricks, and today we have a packed lineup for issue sixty-six. Fourteen builds to get through, so let's jump right in.
+
+HOST 1: Starting off with a classic maker milestone: a water-level indicator built around an Arduino Uno. It monitors rising water in a tank using a three-wire resistive sensor hooked up to an analog pin.
+
+HOST 2: The firmware samples fluid resistance using `analogRead()`, checks against calibrated thresholds, and then modulates LED brightness via PWM—or drives a staged three-LED array. 
+
+HOST 1: It's a great bench test for understanding resistive sensing, though the brief makes a fair point: because of physical sensing limits and electrolytic wear, you wouldn't want to use these for high-precision depth or long-term submerged setups.
+
+HOST 2: Exactly. Speaking of setting expectations, our second project touches on Altair Inspire generative design on Windows. It's pitched as an integrated environment for CAD, FEA structural loads, topology optimization, and 3D printing prep to shave weight off functional parts.
+
+HOST 1: But there’s a catch for makers here. The public repository doesn't actually include any working examples, solver calculation logs, or printed parts. 
+
+HOST 2: A great reminder that software design theory is one thing, but open-source reproducibility requires inspectable files and real solver outputs before you can verify it on your own printer.
+
+HOST 1: Moving from theoretical prints to physical builds that demand serious respect: a custom spot-welded 4S 21700 lithium battery pack. 
+
+HOST 2: This was built after an earlier cell suffered thermal damage, so safety was front and center. It outputs 14.4 to 14.8 volts nominal with a five amp-hour capacity. Pure nickel strips were spot-welded directly to the 21700 terminals to avoid internal separator damage from a soldering iron.
+
+HOST 1: And notice the smart bench practices: heavy main discharge tabs were pre-soldered on the bench before attaching them to the pack, the frame was printed in temperature-resistant PETG rather than PLA, and the multi-wire balance lead was verified for correct pin sequence before hooking up to a balance charger.
+
+HOST 2: Love to see that level of discipline with lithium cells. Now, if you want something totally mind-bending on the compute side, how about a balanced ternary relay adder?
+
+HOST 1: Balanced ternary! Instead of standard binary zeros and ones, this sub-unit computes in negative one, zero, and positive one. 
+
+HOST 2: It physically switches states using electromechanical relays, with diode logic gates steering signals and onboard LEDs showing the ternary state. What’s wild electronically is the power architecture: it uses split-rail negative five-volt and positive five-volt DC rails alongside ground, needing careful PCB layout to isolate opposing rails during contact switching.
+
+HOST 1: You can literally hear the clicks and watch the arithmetic flow. Shifting back to microcontrollers, we've got an ESP32 winter scene alarm clock built on an Elecrow CrowPanel display module.
+
+HOST 2: It has that retro platformer charm. The screen shows a pixel-art brick wall with three framed windows displaying the time, plus an animated skiing snowman that reacts when you touch the screen or change alarms.
+
+HOST 1: It syncs time automatically over Wi-Fi via NTP and plays alerts on a miniature onboard speaker. It’s a slick, self-contained HMI build that didn't need any messy external breakout boards.
+
+HOST 2: And if you like ESP32s with personality, check out Chitti Junior. It's an ESP32-S3 Telugu voice companion that sports animated facial expressions and is built with exactly seven common components!
+
+HOST 1: Seven components! How does it handle conversational AI on so few parts?
+
+HOST 2: By offloading the compute! You press the physical onboard BOOT button on the S3 for push-to-talk. The audio streams over the local network to a companion Windows PC, which runs speech recognition, queries Anthropic's Claude LLM, synthesizes the response in Telugu via TTS, and streams the audio right back to the device. 
+
+HOST 1: That edge-to-server offload pattern is so smart. Speaking of pushing the ESP32-S3, our next build is running DOOM. But not just DOOM—Color ASCII DOOM!
+
+HOST 2: Native 1993 DOOM running on a Waveshare ESP32-S3 board with external PSRAM. The entire DOOM WAD file is stored in PSRAM, the engine downscales the rendered frames, and it maps pixel luminance directly to ASCII glyphs while preserving an eight-bit RGB332 color palette.
+
+HOST 1: It serves the whole game over an embedded HTTP server to a web browser, supports web-based touch controls, and even includes the classic animated DOOM Guy health status face. 
+
+HOST 2: Pure embedded wizardry. From retro games to retro hardware: someone took a translucent-blue 2000-era Motorola T900 two-way pager and converted it into an off-grid Meshtastic communicator.
+
+HOST 1: They gutted the original electronics and designed a drop-in custom PCB carrying an ESP32 and a LoRa transceiver. But they retained the factory housing, the OEM display, the onboard indicator LEDs, and reverse-engineered the original full QWERTY keyboard matrix!
+
+HOST 2: Reusing that original keyboard matrix is such a flex. You get a tactile, pocketable LoRa terminal running Meshtastic, Wi-Fi, and Bluetooth in a genuine turn-of-the-millennium pager chassis.
+
+HOST 1: From handhelds to electric vehicles: we have an EV telemetry dashboard running on the newer ESP32-P4 chip, designed to interface with a VESC—a Vedder Electronic Speed Controller.
+
+HOST 2: The P4 pulls high-speed telemetry directly from the VESC over CAN bus, and simultaneously uses BLE to talk to a custom mobile app written in Flutter. The phone streams live navigation and map data straight to the dashboard’s touchscreen.
+
+HOST 1: The write-up highlights how the developer had to balance CAN bus timing constraints, BLE connection limits, and internal memory management on the ESP32-P4 while rendering navigation maps and real-time motor stats concurrently.
+
+HOST 2: Real-time automotive buses are tricky, which leads directly to project ten: the ESP32 Viessmann Heat-Pump CAN Gateway.
+
+HOST 1: This is a local-only hardware bridge that plugs directly into a Viessmann heat pump's proprietary internal CAN bus, eliminating cloud dependence. It supports both passive bus sniffing and active polling, translating data into MQTT with Home Assistant Auto-Discovery.
+
+HOST 2: Most importantly, it uses a galvanically isolated interface. If you're tapping into the CAN bus on expensive, high-voltage HVAC equipment, galvanic isolation is non-negotiable.
+
+HOST 1: Absolutely. Next up is another home automation game-changer: an ESPHome native Tailscale component.
+
+HOST 2: This is huge. Instead of relying on a local Raspberry Pi or Linux box acting as a subnet router on your home network, this component compiles the WireGuard and Tailscale VPN stack directly onto the ESP32—ideally an S3 with PSRAM.
+
+HOST 1: The ESP32 authenticates, grabs its own static 100-dot-x CGNAT overlay IP, and exposes its web server, native ESPHome API, and OTA flashing directly to your private mesh. Just be careful with non-volatile storage flashing so you don't overwrite your device keys!
+
+HOST 2: That unlocks true remote deployments. Now, for pure maker fun and complex packaging: project twelve is a 3D-printed Raspberry Pi photobooth purse.
+
+HOST 1: A wearable photobooth! It’s powered by a Raspberry Pi 5 housed inside a custom 3D-printed handbag. It features a touchscreen, camera module, optional LED lights, and an integrated thermal receipt printer.
+
+HOST 2: Guests hit the touchscreen, take a three-photo burst, the software composites the strip, and commands the printer using raw ESC/POS control characters. The real engineering challenge was power: they had to isolate the Pi 5's logic power from the sudden high-current spikes drawn by the thermal printer's heating elements.
+
+HOST 1: Brownouts averted! Next up, we have serious deterministic robotics: the MicroDuck dynamic robotics control loop.
+
+HOST 2: MicroDuck uses a Radxa single-board computer executing a hard 50 Hz control loop—meaning a strict 20-millisecond execution tick. In that window, it samples a central IMU and fifteen daisy-chained Dynamixel bus servos over a single shared serial bus, calculates joint trajectories, and enforces safety boundaries.
+
+HOST 1: It has built-in handlers for missed ticks, startup pose holding, and non-blocking sensor health checks. Running fifteen smart servos plus an IMU on one serial bus without blowing your 20-millisecond deadline is masterclass robotics engineering.
+
+HOST 2: And wrapping up our fourteen builds today, we have an ESP32 MPU6050 motion-controlled Snake game.
+
+HOST 1: Classic Snake, but controlled via gesture! An ESP32 reads roll and pitch angles from an MPU6050 six-axis accelerometer and gyroscope module inside an Arduino sketch, translating your physical tilts into directional controls on a small monochrome OLED.
+
+HOST 2: A clean, accessible project that shows you exactly how to turn raw IMU registers into responsive UI inputs.
+
+HOST 1: What a fantastic lineup across the board. If you enjoyed these breakdowns, do yourself a favor and subscribe to our free weekly newsletter. Head over to tinkernews.com—that is t-i-n-k-e-r-n-e-w-s dot com. 
+
+HOST 2: Sign up so every Sunday's issue lands straight in your inbox with all the links, schematics, and project write-ups. Thanks for listening, and happy making!
