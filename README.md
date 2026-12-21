@@ -2,7 +2,7 @@
 
 Curated DIY electronics builds: open source digest of the TinkerNews newsletter
 
-**Stats:** 20 issues · 337 builds
+**Stats:** 21 issues · 367 builds
 
 ## Issues
 
@@ -28,5 +28,6 @@ Curated DIY electronics builds: open source digest of the TinkerNews newsletter
 | 64 | 2026-11-30 | Tamagotchi Manga Reader, PocketOBI, and C5VRX | 24 | [64-tamagotchi-manga-reader-pocketobi-and-c5vrx.md](issues/64-tamagotchi-manga-reader-pocketobi-and-c5vrx.md) |
 | 65 | 2026-12-07 | ESP32 SDR, Walnut Internet Radio, and a 32 Byte Core Drive | 25 | [65-esp32-sdr-walnut-internet-radio-and-a-32-byte-core-drive.md](issues/65-esp32-sdr-walnut-internet-radio-and-a-32-byte-core-drive.md) |
 | 66 | 2026-12-14 | Photobooth Purses, T900 Mesh, and Color ASCII DOOM | 17 | [66-photobooth-purses-t900-mesh-and-color-ascii-doom.md](issues/66-photobooth-purses-t900-mesh-and-color-ascii-doom.md) |
+| 67 | 2026-12-21 | Robot Eyes, Microduck, and a Pico 1541 | 30 | [67-robot-eyes-microduck-and-a-pico-1541.md](issues/67-robot-eyes-microduck-and-a-pico-1541.md) |
 
 Newsletter: [tinkernews.com](https://www.tinkernews.com) · Free bench tools: [https://www.tinkernews.com/tools](https://www.tinkernews.com/tools)
