@@ -1,0 +1,91 @@
+HOST 1: Welcome to the TinkerNews podcast, the audio companion to TinkerNews, our free weekly newsletter curating the most exciting DIY electronics, robotics, and hardware builds across the web. You can check it out over at tinkernews.com.
+
+HOST 2: That’s right! We are diving into TinkerNews issue number 67 today, and if you love bench tools, clever reverse-engineering hacks, and microcontroller sorcery, this week is an absolute goldmine.
+
+HOST 1: Let's kick off with Arduino and an absolute classic maker archetype done right: Animated OLED Robot Eyes. 
+
+HOST 2: This is so slick. Instead of chewing up flash memory with heavy bitmap frames, it uses an Arduino Nano or an ESP32 running a procedural shape-rendering and buffered animation engine on a small OLED.
+
+HOST 1: It has eight pre-programmed expressions that run autonomously, or you can send external commands over USB serial with a host-side Python script. Perfect drop-in face for robotics or a desk assistant.
+
+HOST 2: Moving into 3D printing, we have an absolute deluge of open-source firmware and tooling this week, starting with K2 OpenKlipper. 
+
+HOST 1: Yeah, this swaps Creality’s closed control stack on the K2 3D printer for upstream, pinned Klipper, backed by Mainsail and Moonraker. But what’s wild is it doesn't break factory hardware. It keeps the strain-gauge probe, the drive motors, the stock screen, and even the Creality Filament System—the CFS multi-material box—all with a tested rollback path.
+
+HOST 2: And speaking of fine-tuning Klipper, how about Chopper Autotune? Historically, tuning Trinamic stepper driver chopper registers—spreadCycle, stealthChop thresholds, hysteresis—was basically pure witchcraft and guesswork.
+
+HOST 1: Now you just mount an accelerometer to the toolhead, let the script exercise the motion system along test paths, and it measures real physical vibration data under load to dial in those TMC driver registers. It even offers comparative multi-speed analysis and automatic rollbacks if test prints look worse.
+
+HOST 2: Next up for the Prusa crowd: the Positron Prusawire Klipper Configuration. It takes the pain out of moving an MK3-style Einsy board to CAN bus or USB toolhead boards, with direct support for the Nitehawk-SB and BigTreeTech SB2209. 
+
+HOST 1: Cuts that massive, failure-prone umbilical loom down to just a slim CAN setup, complete with sensorless homing and slicer macros ready out of the box. And if you need to know when your prints actually finish, there's Pushraker.
+
+HOST 2: Pushraker taps straight into Moonraker event hooks and fires local-first, privacy-respecting push alerts over ntfy, Telegram, Discord, or email—with telemetry, image snapshots, and duration estimates. It even includes profiles for the Snapmaker U1 and Creality Hi.
+
+HOST 1: If you’re managing more than one printer, 3D-PrintDash is tackling printer farm fragmentation. It’s a self-hosted local dashboard that talks to Bambu Lab, Klipper, Creality, and Elegoo machines simultaneously. Camera streams, filament locations, print history, operating costs, and even bidirectional Home Assistant controls on one LAN screen.
+
+HOST 2: And wrapping up 3D printing: OpenAMS. Someone finally built a hardware bridge—the Cortex Bridge—to run stock Bambu Lab AMS units on regular Klipper setups like Vorons or RatRigs.
+
+HOST 1: Mainsail and Fluidd integration, automatic spool fallback on runout, and an optional touchscreen. Taking Bambu’s excellent multi-material hardware outside their walled garden is huge.
+
+HOST 2: Onto DIY Electronics! Let's talk serious silicon with IronBCI-32. This is an open-source, battery-powered 32-channel electroencephalogram biosignal recorder.
+
+HOST 1: Research-grade EEG gear normally costs thousands, but this runs four Analog Devices AD7771 multichannel ADCs into an STMicroelectronics STM32H743 ARM Cortex-M7 over high-speed USB. Full open hardware Gerbers, firmware, and Python visualization tools.
+
+HOST 2: Then we have CircuitPlan, which solves a problem every beginner and seasoned prototyper faces: translating an abstract schematic into physical tie-points on a solderless breadboard.
+
+HOST 1: It takes LTspice files, KiCad schematics, SPICE netlists, or even circuit photos and hand drawings, and builds an interactive step-by-step layout guide. It even checks for component polarity errors and missed nodes before you power up!
+
+HOST 2: On the heavy industrial side, look at OpenVVVF. This is an open-hardware Variable Voltage Variable Frequency three-phase inverter designed for electric vehicles. We're talking 200 to 450 volts DC, up to 600 amps phase current!
+
+HOST 1: It has a dual MCU control board, galvanically isolated gate drivers, a modular DC-link capacitor bank, and six independent physical and firmware safety shutdown paths. Open hardware at the 600-amp level is almost unheard of.
+
+HOST 2: Jumping over to ESP32 projects, our first one blew my mind: the five-dollar ESP32-S3 DECT Base Station, or esp-dect.
+
+HOST 1: It’s ridiculous. It uses the internal 2.4 gigahertz radio on a stock ESP32-S3 with ultra-tight clock calibration to talk directly to standard DECT cordless phone handsets over the air. The ESP32 handles low-level framing and passes audio and SIP over serial to a Linux host. 
+
+HOST 2: Running a carrier-grade cordless telephony protocol on a five-dollar Wi-Fi chip! Next is the ESP32-C3 mmWave Radar Hub, which pairs a Seeed Studio XIAO ESP32-C3 with a six-dollar RD-03D mmWave radar sensor.
+
+HOST 1: It feeds formatted coordinate telemetry over USB to an RDK X5 host board for zone detection and spatial interaction. Bypasses passive infrared blind spots without needing a heavy camera stream.
+
+HOST 2: For RF security enthusiasts, there's Operation-Phantom32, an all-in-one standalone ESP32 firmware with a local web GUI packing over 80 wireless utilities for Wi-Fi and BLE auditing, dynamically scaling features based on onboard PSRAM.
+
+HOST 1: And if you want dedicated pen-testing hardware without jumper wire rat's nests, check out RF-Clown. It’s an ESP32 carrier board with three modular sockets for Nordic nRF24 transceivers, four external antenna connectors, an onboard OLED, buttons, and lithium battery management.
+
+HOST 2: In the IoT section, we’ve got esphome-fiido-bms. An ESP32 sniffs unencrypted Bluetooth Low Energy frames straight from a Fiido e-bike's Battery Management System, piping live cell metrics and controls right into Home Assistant.
+
+HOST 1: Speaking of non-intrusive reverse engineering, the BSH D-Bus Adapter lets you monitor Bosch and Siemens appliances safely. It physically taps into the machine's internal 3-wire serial bus in a strictly read-only mode, using JSON frame decoders to publish status to MQTT, WebSockets, and Home Assistant without risking any hardware damage.
+
+HOST 2: Then we have the Somfy IO Bridge. Using a LilyGO TTGO T3 LoRa32 board with an SX1276 radio, it emulates Somfy roller shutter remotes via ESPHome YAML. You can run one-way mode to keep your physical remotes working, or two-way mode for live position feedback, completely bypassing vendor cloud hubs.
+
+HOST 1: For the front end of your home, there’s a great guide for a Family-Friendly Home Assistant Dashboard on a Raspberry Pi tablet. It uses the Kiosk Mode plugin to strip away confusing sidebars and menus, giving non-technical family members clean, single-screen control over lights, climate, and media.
+
+HOST 2: And rounding out IoT is PVbrain V2. Solar and storage hardware is notoriously fragmented, so this ESP32-S3 controller packs CAN bus, RS485 Modbus, Victron VE.Direct, hardware UART, and optocoupled I/O all onto one board, bridging everything to Home Assistant via ESPHome.
+
+HOST 1: Over in the Raspberry Pi world, picframe3 delivers a turnkey photo frame running on Raspberry Pi OS Lite for Pi 4, 400, or Pi 5. Lean boot time, no desktop bloat, and a phone-friendly web interface for photo uploads.
+
+HOST 2: Retro computing fans will love PicoD64. It’s a cycle-accurate Commodore 1541 floppy drive emulator running on the new RP2350 Raspberry Pi Pico 2. 
+
+HOST 1: It doesn’t just mimic file transfers; it literally emulates the drive’s internal MOS 6502 CPU, dual 6522 VIAs, and raw GCR magnetic encoding. That means it handles strict IEC bus timing, demo-scene fast-loaders, and actual bidirectional write operations with standard dot-D64 images.
+
+HOST 2: Audiophiles also get some RP2040 and RP2350 love with pico_spdif_rx. It uses the chip’s Programmable I/O—the PIO state machines—to decode incoming digital S/PDIF bitstreams, extract clocking, and spit out 32-bit I2S audio samples, saving you from needing a dedicated receiver chip like a WM8804.
+
+HOST 1: And for the racing sim enthusiasts, gt7-datalogger intercepts and decrypts UDP telemetry broadcasts from Sony’s Gran Turismo 7 right on a Raspberry Pi. It logs lap data to SQLite and streams live metrics over WebSockets to a web dashboard for live cornering and fuel analysis.
+
+HOST 2: Let’s talk Robotics! First up: the 15-Servo Walking Microduck.
+
+HOST 1: What a build! Driven by a Radxa ZERO 3W single-board computer and 15 Feetech HD-1910 bus servos with custom distribution boards, this 3D-printed duck can walk, roll, hop, and even do dynamic handstands with a browser-based motion-tuning console.
+
+HOST 2: Then we have HyperLine, the autonomous vehicle that took 5th place at the 2026 World Robot Olympiad World Finals. It features an Ackermann steering setup, rear-wheel drive, distance sensors, an IMU, and a camera, all built around a structural PCB chassis where the frame itself routes power and signals. Complete open documentation on its entire design evolution.
+
+HOST 1: And on the heavy industrial side of robotics: Project Caribou. An open-source electric hexacopter designed for severe payloads with a target maximum takeoff weight of around 200 kilograms—that’s 440 pounds!
+
+HOST 2: Running a high-voltage 60 to 100-volt DC bus through modular structural arms. Having full CAD, motor configs, and test logs available for an aircraft of that scale is practically unheard of in drone tech.
+
+HOST 1: Finally, our recommended reads and bench tools: there’s a great tutorial building an ESP32 Motion Snake Game with an MPU6050 IMU and an I2C OLED screen; the Tindie Blog covering community hardware stories; Circuit Cellar magazine, which has been detailing embedded engineering since 1988; and a free web-based USB-C Pinout Tool covering pins, power delivery resistors, and signal routing, part of a collection of 19 bench references.
+
+HOST 2: What an incredible week of engineering and open hardware. 
+
+HOST 1: Absolutely. If you want these project breakdowns, schematics, and deep dives sent straight to you, make sure to subscribe to the free weekly TinkerNews newsletter at tinkernews.com—that’s t-i-n-k-e-r-n-e-w-s dot com—so every Sunday’s issue lands right in your inbox. 
+
+HOST 2: Thanks for listening, happy building, and we’ll catch you next week!
