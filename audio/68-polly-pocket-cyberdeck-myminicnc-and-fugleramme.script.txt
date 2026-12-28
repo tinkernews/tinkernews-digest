@@ -1,0 +1,117 @@
+HOST 1: Welcome to the TinkerNews podcast, the audio edition of TinkerNews! We are the companion to the free weekly newsletter curating the absolute best DIY electronics builds on the web, over at tinkernews.com.
+
+HOST 2: That's right! Every week, we dig into the wildest hardware hacks, clever firmware feats, and bench tools that makers are sharing. And issue number sixty-eight is completely packed. 
+
+HOST 1: Let's jump right into DIY Electronics with one of the most delightfully unhinged builds I've seen in a while: an animated face card driven by a vintage RCA 1802 microprocessor... that runs entirely without code.
+
+HOST 2: Wait, no code at all? No ROM, no flash?
+
+HOST 1: None! It has no firmware whatsoever. Instead, it pairs a slow oscillator with floating electrical noise picked up by the RCA 1802's inputs. The builder literally taps the processor's active bus signals directly to switch discrete LEDs for the eyebrows, eyes, and mouth.
+
+HOST 2: That essentially turns a classic piece of silicon into a chaotic, pseudorandom state generator. I love that. The brief notes there are both basic and deluxe circuit topologies, though you do have to pay close attention to battery selection and LED voltage limits so you don't cook the vintage chip. 
+
+HOST 1: Absolutely. From vintage silicon to acoustic modeling: next up is a low-cost fire-truck sound synthesizer built on an ESP32-S2 Mini.
+
+HOST 2: And this isn't just playing back recorded PCM sound samples from an SD card, right?
+
+HOST 1: Exactly. It's real-time mathematical synthesis. It models a classic electromechanical Federal Q2-style siren, an electronic wail, and an air horn—and it can play them simultaneously! It feeds the synthesized audio over an I2S digital bus directly into a MAX98357A amplifier board to drive a speaker or a high-output horn, complete with an OLED status screen and optional lighting controls.
+
+HOST 2: Real-time multi-track audio synthesis on a budget microcontroller like the ESP32-S2 Mini is seriously impressive. Speaking of audio, we also have Groovehog, which takes a very different hybrid approach to music.
+
+HOST 1: Groovehog bridges physical macro-controllers—built using Adafruit Feather and NeoKey hardware—directly into a desktop browser. Instead of requiring a heavyweight native DAW or complex onboard synth chips, it sends a custom event protocol over USB into the browser's Web Audio API.
+
+HOST 2: Which means you get dynamic, on-the-fly instrument re-assignment, sequence recording, and MIDI input, while letting the browser do the heavy audio lifting. That dramatically speeds up prototyping custom physical instruments.
+
+HOST 1: And speaking of browser magic, how about a complete, zero-install, in-browser STM32 bare-metal IDE?
+
+HOST 2: This blows my mind. Usually, getting into bare-metal STM32 means wrestling with `arm-none-eabi-gcc`, OpenOCD, GDB, and toolchain paths. This project runs a WebAssembly compiler locally inside your browser against CMSIS headers. 
+
+HOST 1: And it doesn't even use a backend compilation server! It compiles on the client side, connects to your board over WebUSB to flash the binary, and even hooks into the on-chip debug hardware for live SWD debugging. Pure browser-to-silicon.
+
+HOST 2: Incredible. Now, if you do need dedicated hardware on your bench for reverse engineering, the Glasgow Interface Explorer Revision C3 is out. It’s an open-source, FPGA-powered digital swiss-army-knife. 
+
+HOST 1: It has two independent, voltage-adjustable I/O ports with per-pin bidirectional level shifting and integrated real-time power measurement. You just run applets from your host machine, and the FPGA dynamically reconfigures itself to talk SPI, I2C, UART, or whatever weird custom protocol you encounter.
+
+HOST 2: Alongside Glasgow, we also have Cynthion, another open-source FPGA tool, but laser-focused on high-speed USB. It’s tiny—just 56.1 millimeters square.
+
+HOST 1: Powered by a Lattice ECP5 FPGA and HyperRAM, with three dedicated USB 2.0 High-Speed PHYs. It can sit inline between a host and a device to sniff 480 Mbps traffic, emulate hosts or devices, and measure power. Commercial high-speed USB analyzers cost thousands, so having an open hardware tool here is huge.
+
+HOST 2: To wrap up DIY Electronics, there's the OpenESC-30x30. It’s an open-source 4-in-1 electronic speed controller on a standard 30.5 by 30.5 millimeter mounting footprint for FPV drones. 
+
+HOST 1: It packs four complete brushless motor channels onto one board—each with its own MCU, dedicated gate driver, and three-phase MOSFET bridge—all running open-source AM32 firmware with shared battery rails and current sensing. A fantastic open alternative to black-box commercial ESCs.
+
+HOST 2: Moving over to the Arduino section, we have a bridge for vintage Bang & Olufsen audio systems.
+
+HOST 1: Yes! It lets you bring vintage B&O multiroom setups into other rooms. An Arduino Nano reads the proprietary 17-bit IR pulses from an original Bang & Olufsen IR Eye, decodes them, interfaces with the legacy Master Control Link—or MCL—wired bus, and toggles local speakers using an onboard relay. The creator is already on Revision 5 of the PCB layout.
+
+HOST 2: Keeping classic, high-end Hi-Fi alive with a simple Nano. Now, onto ESP32 builds, starting with an automotive mod: the Round Gauge Car Dashboard.
+
+HOST 1: This uses an ESP32-S3 driving a circular capacitive touchscreen mounted right into an air vent. It pulls live engine telemetry over OBD-II, pairs over Bluetooth to an Android phone for navigation data, and renders offline maps and animated gauges right on that round screen.
+
+HOST 2: Pushing raster and vector maps plus bus telemetry on an ESP32-S3 is quite a feat. And if you're on a race track rather than cruising the highway, check out the BonoGPS Track-Day Lap Logger.
+
+HOST 1: Phone GPS updates at 1 Hz, which is way too slow for track telemetry. BonoGPS connects an ESP32 to a u-blox GNSS module, streaming high-precision positioning data over BLE, Bluetooth Classic, or Wi-Fi to timing apps. You can build a 10 Hz version for around thirty dollars, or push it to 25 Hz for about sixty.
+
+HOST 2: That's a fraction of the price of dedicated motorsport timing boxes. Next, for off-grid tracking, we have FIELDLINK.
+
+HOST 1: FIELDLINK is a battery-powered LoRa telemetry setup designed for places with zero cellular or Wi-Fi coverage. It uses two remote sensor nodes monitoring GPS and environmental data, where one node can act as an intermediate relay to forward packets to an ESP32-S3 gateway. The gateway hosts its own local web dashboard showing live mapping, geofencing, and RF metrics like RSSI and SNR.
+
+HOST 2: Perfect for remote field deployments or emergency response. In the smart home realm, we have an ESP32-C5 bridge for Odelic smart lighting.
+
+HOST 1: The ESP32-C5 is great here because of its multi-radio architecture. It connects to proprietary Odelic fixtures over Bluetooth Low Energy—controlling up to ten fixtures simultaneously over a single connection—and translates everything to open standards like Matter over Thread, Zigbee, or MQTT. 
+
+HOST 2: Breaking closed BLE hardware out of its proprietary jail. And our last ESP32 project is MyMiniCNC, a 3D-printed desktop CNC router.
+
+HOST 1: It’s a 4-axis machine running an ER11 spindle, controlled by an ESP32-S3 running FluidNC over Wi-Fi. The mechanical frame is entirely 3D-printed with low-backlash kinematics, designed to be built with basic hand tools. It has enough rigidity and precision for single-pass PCB isolation routing, drilling, and small parts milling.
+
+HOST 2: Making your own circuit boards on a desktop machine you printed yourself—that’s the maker dream. Let's move to the IoT section, starting with a clever energy-saver: the ESP32 USB-to-NUT UPS Network Server.
+
+HOST 1: If you have an uninterruptible power supply with only a USB port, you usually need a Raspberry Pi or a PC running 24/7 just to monitor it over the network. This project turns an ESP32 into a USB host directly connected to the UPS, decoding the HID power data and hosting a standard Network UPS Tools server over TCP port 3493, via Wi-Fi or Ethernet.
+
+HOST 2: It integrates straight into Home Assistant, handles low-battery automated shutdowns, and sips milliwatts instead of ten to twenty watts. Another neat IoT device manager is the Standalone Tuya Hub on ESP32-S3.
+
+HOST 1: Right! Instead of running a heavy server platform, this ESP32-S3 runs local firmware with a bilingual web UI. You bind your Smart Life account via QR code, and it talks to Tuya cloud endpoints over encrypted MQTT and HTTPS, storing devices and executing automation scenes locally on non-volatile memory.
+
+HOST 2: And if you have old smartphones or tablets collecting dust in a drawer, DashHub lets you turn them into network macro pads, similar to an Elgato Stream Deck.
+
+HOST 1: It runs a lightweight server on Windows, Linux, macOS, or Docker, and serves interactive web-based touch surfaces to any standard mobile browser on the local network. Custom macros, media controls, multi-page profiles—no native app or subscription needed.
+
+HOST 2: Keeping e-waste out of landfills while gaining a dedicated bench controller. Now, let’s jump into the Raspberry Pi section, which starts with pure aesthetic joy: the Polly Pocket Raspberry Pi Cyberdeck.
+
+HOST 1: This is peak packaging. A builder shoehorned a Raspberry Pi 4 into a vintage Polly Pocket toy backpack case, running full Linux to a tiny LCD.
+
+HOST 2: And it has an auxiliary Raspberry Pi Pico 2 W inside, running a custom 30-key mechanical keyboard and a tiny flower-shaped trackball!
+
+HOST 1: The custom 3D-printed internal chassis had to navigate all the organic curves of the toy shell. Due to thermal accumulation and tight cable routing, it's strictly for brief computing sessions, but what an incredible volumetric feat.
+
+HOST 2: Next is Fugleramme, an ambient E-Ink bird classification canvas. An outdoor microphone streams audio to a local instance of BirdNET-Go for machine-learning acoustic identification. When it detects a bird song, Fugleramme generates a dynamic illustrated collage and updates an e-paper frame.
+
+HOST 1: Completely local edge-AI, zero cloud dependence, and no glowing backlight in your living room—just quiet, dynamic e-paper art. Though it can also serve the graphics over HTTP to a browser or smart TV if you want.
+
+HOST 2: For audio visualization fans, we also have the PeppyMeter VU Display on Raspberry Pi 5. It uses the `peppyalsa` daemon to scrape ALSA audio levels and render fluid, retro analog needle meters on screen. 
+
+HOST 1: The builder notes that with the Pi 5's power draw, you need solid power budgeting, and a dedicated stereo USB audio input card gives the best needle response without latency.
+
+HOST 2: Then we have an instrumentation add-on: the EMF Explorer Badge Spectrum Analyzer. 
+
+HOST 1: This takes the raw analog audio-frequency output from an EMF detection badge and feeds it into a Waveshare RP2350 board. The RP2350's ADC and processing power handle real-time spectral transforms, visualizing the electromagnetic signals on a 160 by 80 color LCD with capacitive touch controls and animated LEDs.
+
+HOST 2: That RP2350 chip continues to pop up everywhere. If you want whole-home sound, snapMULTI uses Raspberry Pis to build a fully synchronized multi-room audio system powered by Snapcast.
+
+HOST 1: It routes Spotify, AirPlay, Tidal, local USB, and NAS streams from a central Pi to remote Pi endpoints across your house, keeping sample-accurate time sync over the network with a clean web GUI for room grouping and volume control. A completely local alternative to Sonos.
+
+HOST 2: Now, this next one sounds like black magic: Pectin, which boots native Apple macOS directly on a Raspberry Pi 5.
+
+HOST 1: It’s an unbelievable reverse-engineering milestone. It boots macOS on the Pi 5's Broadcom BCM2712 processor from an NVMe drive. Working subsystems include Apple Metal graphics acceleration, dual display outputs, NVMe storage, GPIO, networking, cooling fans, and native camera sensors!
+
+HOST 2: It does require an Apple silicon Mac to prepare the install, completely wipes the drive, and third-party app compatibility is still experimental, but seeing Metal graphics acceleration on a sixty-dollar SBC is historic.
+
+HOST 1: Rounding out the Raspberry Pi builds is the Logic Boole 16, a 16-channel logic analyzer designed as a Raspberry Pi HAT+. 
+
+HOST 2: An onboard FPGA handles high-speed capture, filtering, and hardware triggering, streaming data over USB 3.0. It works with Sigrok and PulseView, has a web interface, a Python API, and even Model Context Protocol tool support, effectively turning a Pi 4 or Pi 5 into a serious embedded engineering workstation.
+
+HOST 1: Finally, in Recommended Reads and Workbench Links, we have an ESP32 Snake game controlled by an MPU6050 six-axis IMU on an OLED; great articles over on the Tindie Blog and Circuit Cellar; and TinkerNews’s own Resistor Color Code Tool, which is just one of nineteen free, no-signup engineering calculators hosted on the site.
+
+HOST 2: That wraps up issue sixty-eight! If you enjoyed these projects, be sure to subscribe to the free weekly TinkerNews newsletter over at tinkernews.com—that is t-i-n-k-e-r-n-e-w-s dot com. 
+
+HOST 1: It lands in your inbox every single Sunday with all the schematics, code repos, and writeups. Thanks for tuning in, and happy building!
